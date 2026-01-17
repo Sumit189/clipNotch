@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>ClipNotch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="hidden">
+    <div class="notch-panel">
+      <div class="notch-header">
+        <span class="title">Clipboard</span>
+        <div class="header-actions">
+          <button class="icon-btn" id="settingsBtn" title="Settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="clearBtn" title="Clear All">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3,6 5,6 21,6"></polyline>
+              <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div class="notch-content">
+        <div id="historyPanel" class="panel active">
+          <div id="historyList" class="history-list"></div>
+          <div id="emptyState" class="empty-state hidden">
+            <p>No clips yet</p>
+            <span>Copy something to start</span>
+          </div>
+        </div>
+        
+        <div id="settingsPanel" class="panel">
+          <div class="settings-list">
+            <div class="setting-row">
+              <span>Max items</span>
+              <input type="number" id="maxItems" min="10" max="500" value="100" />
+            </div>
+            <div class="setting-row">
+              <span>Store text</span>
+              <label class="toggle">
+                <input type="checkbox" id="showText" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <span>Store images</span>
+              <label class="toggle">
+                <input type="checkbox" id="showImages" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <span>Launch at login</span>
+              <label class="toggle">
+                <input type="checkbox" id="launchAtLogin" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+          <button id="backBtn" class="back-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="renderer.js"></script>
+</body>
+</html>

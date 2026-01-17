@@ -1,0 +1,30 @@
+{
+  "name": "clipnotch",
+  "version": "1.0.0",
+  "description": "Clipboard history app that reveals from the MacBook notch",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --mac",
+    "dev": "NODE_ENV=development electron ."
+  },
+  "author": "ClipNotch",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-rebuild": "^3.2.9"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.6.2"
+  },
+  "build": {
+    "appId": "com.clipnotch.app",
+    "productName": "ClipNotch",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    }
+  }
+}
